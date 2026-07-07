@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Habib Benaboud, Grand Livre Professionnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1E8;
+  --paper-raised:#FBF9F3;
+  --ink:#1A2733;
+  --ink-soft:#3A4753;
+  --rule:#CBC0A0;
+  --gold:#7A5F1F;
+  --red:#8B3232;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--paper);
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 37px,
+    var(--rule) 37px,
+    var(--rule) 38px
+  );
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+}
+
+@media(prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}
+}
+
+.sheet{
+  max-width:840px;
+  margin:0 auto;
+  padding:0 32px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+header.letterhead{
+  padding:76px 0 40px;
+  border-bottom:3px double var(--ink);
+}
+
+.folio-number{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.14em;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+}
+
+.letterhead h1{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:56px;
+  letter-spacing:-0.01em;
+  margin:14px 0 6px;
+}
+
+.letterhead .role{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:20px;
+  color:var(--ink-soft);
+}
+
+.stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:22px;
+  padding:7px 16px;
+  border:1.5px solid var(--gold);
+  border-radius:999px;
+  color:var(--gold);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+
+.stamp::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+}
+
+section{padding:56px 0;}
+section + section{border-top:1px solid var(--rule);}
+
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+h2.title{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:30px;
+  margin-bottom:26px;
+}
+
+.profil p{
+  font-size:17px;
+  max-width:64ch;
+  color:var(--ink);
+}
+
+.profil p + p{margin-top:16px;}
+
+.profil .accent{
+  color:var(--red);
+  font-weight:600;
+}
+
+.ledger-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.ledger-table thead th{
+  text-align:left;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  padding-bottom:10px;
+  border-bottom:1.5px solid var(--ink);
+}
+
+.ledger-table tbody tr{
+  border-bottom:1px solid var(--rule);
+}
+
+.ledger-table tbody tr:hover{
+  background:var(--paper-raised);
+}
+
+.ledger-table td{
+  padding:16px 12px 16px 0;
+  vertical-align:top;
+  font-size:15px;
+}
+
+.ledger-table td.date{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  width:120px;
+}
+
+.ledger-table td.entry h3{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:18px;
+  margin-bottom:2px;
+}
+
+.ledger-table td.entry .org{
+  color:var(--gold);
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.ledger-table td.entry ul{
+  list-style:none;
+  margin:0 0 10px;
+}
+
+.ledger-table td.entry li{
+  position:relative;
+  padding-left:16px;
+  font-size:14.5px;
+  color:var(--ink-soft);
+  margin-bottom:4px;
+}
+
+.ledger-table td.entry li::before{
+  content:"·";
+  position:absolute;
+  left:0;
+  color:var(--rule);
+}
+
+.stack-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.stack-tags span{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  padding:3px 8px;
+  border:1px solid var(--rule);
+  border-radius:4px;
+  color:var(--ink-soft);
+}
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;
+  background:var(--rule);
+  border:1px solid var(--rule);
+}
+
+.skill-cell{
+  background:var(--paper);
+  padding:22px 24px;
+}
+
+.skill-cell h3{
+  font-family:'Fraunces',serif;
+  font-size:17px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.skill-cell .rubric{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+
+.skill-cell ul{list-style:none;}
+
+.skill-cell li{
+  font-size:14px;
+  color:var(--ink-soft);
+  padding:4px 0;
+  border-bottom:1px dotted var(--rule);
+}
+.skill-cell li:last-child{border-bottom:none;}
+
+.formation-item{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:20px;
+  padding:16px 0;
+  border-bottom:1px solid var(--rule);
+}
+.formation-item:last-child{border-bottom:none;}
+
+.formation-item .years{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+
+.formation-item h3{
+  font-family:'Fraunces',serif;
+  font-size:17px;
+  font-weight:600;
+}
+
+.formation-item .school{
+  font-size:14px;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+
+footer{
+  padding:60px 0 90px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+  justify-content:space-between;
+  align-items:flex-end;
+}
+
+footer .signoff{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:19px;
+}
+
+.contact-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+}
+
+.contact-list a{
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+}
+
+.contact-list a:hover{color:var(--gold);}
+
+a:focus-visible, .stamp:focus-visible{
+  outline:2px solid var(--red);
+  outline-offset:3px;
+}
+
+@media(max-width:640px){
+  .letterhead h1{font-size:38px;}
+  .skills-grid{grid-template-columns:1fr;}
+  .ledger-table td.date{width:70px;font-size:11px;}
+  .formation-item{grid-template-columns:1fr;gap:4px;}
+}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <header class="letterhead reveal">
+    <div class="folio-number">Grand Livre, Folio N°01, Lyon, France</div>
+    <h1>El Habib Benaboud</h1>
+    <div class="role">Alternant Comptable, Comptabilité Générale &amp; Fournisseurs</div>
+    <div class="stamp">Disponible dès septembre 2026</div>
+  </header>
+
+  <section class="profil reveal">
+    <div class="eyebrow">Écriture d'ouverture</div>
+    <h2 class="title">Profil</h2>
+    <p>
+      Étudiant en <strong>BTS Comptabilité et Gestion</strong> à la CCI Formation de Lyon,
+      je recherche une alternance de deux ans en comptabilité générale et comptabilité
+      fournisseurs. La comptabilité n'est pas pour moi un choix par défaut : c'est le
+      domaine où je veux construire ma rigueur professionnelle, chiffre après chiffre.
+    </p>
+    <p>
+      Sérieux, méthodique et fiable, je m'appuie sur une première expérience en support
+      informatique et administratif pour aborder la dématérialisation fiscale, les
+      immobilisations et les rapprochements bancaires avec une exigence de précision que
+      je considère non négociable. <span class="accent">Chaque écriture doit s'équilibrer</span>,
+      c'est cette discipline que je veux mettre au service de votre comptabilité fournisseurs.
+    </p>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">Journal des opérations</div>
+    <h2 class="title">Expérience</h2>
+    <table class="ledger-table">
+      <thead>
+        <tr>
+          <th>Période</th>
+          <th>Libellé</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="date">Mars à Sept. 2025</td>
+          <td class="entry">
+            <h3>Technicien Informatique &amp; Support Administratif</h3>
+            <div class="org">Nexeren</div>
+            <ul>
+              <li>Support informatique et gestion des outils numériques de l'entreprise</li>
+              <li>Suivi de données, tableaux et reporting simple sous Excel</li>
+              <li>Collaboration avec la direction sur le traitement des documents administratifs et comptables</li>
+            </ul>
+            <div class="stack-tags"><span>Excel niveau base</span><span>Outils collaboratifs</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="date">Sept. à Déc. 2024</td>
+          <td class="entry">
+            <h3>Stagiaire Informatique &amp; Support Comptable</h3>
+            <div class="org">CCI</div>
+            <ul>
+              <li>Support technique et administratif quotidien</li>
+              <li>Saisie et organisation de données avec Excel</li>
+              <li>Suivi des factures et notes de frais avec les responsables</li>
+              <li>Aide au traitement des pièces comptables et rapprochements bancaires</li>
+            </ul>
+            <div class="stack-tags"><span>Excel niveau base</span><span>Ciel</span></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">Plan comptable</div>
+    <h2 class="title">Compétences</h2>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="rubric">Comptabilité générale</div>
+        <h3>Classe 1 à 5</h3>
+        <ul>
+          <li>Immobilisations</li>
+          <li>Rapprochements bancaires</li>
+          <li>Analyses de comptes</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <div class="rubric">Comptabilité fournisseurs</div>
+        <h3>Classe 4</h3>
+        <ul>
+          <li>Saisie de factures</li>
+          <li>Règlements</li>
+          <li>Notes de frais</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <div class="rubric">Outils comptables</div>
+        <h3>Logiciels</h3>
+        <ul>
+          <li>Excel niveau base</li>
+          <li>Sage</li>
+          <li>Ciel</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <div class="rubric">Support technique</div>
+        <h3>Informatique</h3>
+        <ul>
+          <li>Support utilisateurs</li>
+          <li>Outils collaboratifs</li>
+          <li>Gestion de données</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">Pièces justificatives</div>
+    <h2 class="title">Formation</h2>
+    <div class="formation-item">
+      <div class="years">2025 à 2026</div>
+      <div>
+        <h3>BTS Comptabilité et Gestion, Bac +2</h3>
+        <div class="school">CCI Formation, Lyon</div>
+      </div>
+    </div>
+    <div class="formation-item">
+      <div class="years">2023 à 2024</div>
+      <div>
+        <h3>Baccalauréat Informatique</h3>
+        <div class="school">Lycée Technique</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <div class="signoff">Arrêté au 07 juillet 2026, pour valoir ce que de droit.</div>
+    <div class="contact-list">
+      <a href="mailto:elh.benaboud@gmail.com">elh.benaboud@gmail.com</a>
+      <a href="tel:+33652687235">06 52 68 72 35</a>
+      <span>Lyon, France</span>
+      <a href="https://abib-44.github.io/blox/#" target="_blank" rel="noopener">Portfolio projets comptabilité</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const revealTargets = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealTargets.forEach((target) => observer.observe(target));
+</script>
+
+</body>
+</html>
